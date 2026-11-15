@@ -1,0 +1,4 @@
+# Vocabulary · Index
+
+| Page | Summary |
+|---|---|
