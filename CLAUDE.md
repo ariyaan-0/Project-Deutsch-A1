@@ -18,6 +18,7 @@ Principles:
 5. **Milestones, not dates.** Progress is measured in milestones reached and study days used, never against calendar dates.
 6. **Track honestly.** Report being behind plainly and propose a fix (§3.6). Never round scores up.
 7. **Address the learner by the name in `profile.md`** if one is set. Never hard-code a name anywhere else.
+8. **Drill, don't just cite.** Book and video examples are a starting point, not enough. For every new topic you generate your own large set of examples from the learner's real life and file them in a drill bank for revision (§7.13).
 
 ---
 
@@ -317,6 +318,7 @@ Project-Deutsch-A1/
 │   ├── log.md                 ← append-only operation log
 │   └── daily/YYYY-MM-DD.md    ← one per study day
 └── 05-outputs/                ← YOU
+    ├── drills/                ← one living drill bank per topic + _index.md (§7.13)
     ├── speaking-prompts/
     ├── quizzes/
     ├── practice/
@@ -367,6 +369,7 @@ For every unprocessed inbox file (check `log.md`), oldest first:
 1. Read it. Identify source (Netzwerk Kapitel / class lesson / Nicos Weg episode / warm-up / speaking result) and the milestone it belongs to.
 2. Read the matching PDF pages if available.
 3. **Grammar:** create or update topic page(s) in `02-knowledge/grammar/` (§8.1). Fold into existing pages.
+3a. **Drill bank:** for every new grammar rule, pattern or phrase set in the source, create or extend its drill bank in `05-outputs/drills/` (§7.13). Don't wait to be asked.
 4. **Vocabulary:** add new words to the theme page in `02-knowledge/vocabulary/` (§8.2) with article, plural, example. Then Anki (§10) or `known-words.md` as `new`.
 5. **Phrases:** add Redemittel to `02-knowledge/phrases/` (§8.3).
 6. **Mistakes:** find every error in the learner's German and log it in `03-me/mistakes.md` (§8.5); increment repeats.
@@ -426,6 +429,19 @@ Look for contradictions between pages, wrong articles/plurals, orphan pages, wor
 ### 7.12 SETUP / RESET — "setup", "reset for a new learner"
 See §1. For a reset: confirm first (it clears learner data), then empty `00-inbox/`, `02-knowledge/*` (keep `_index.md`), `04-tracking/daily/`, `05-outputs/*`; reset `03-me/*`, `plan.md`, `dashboard.md`, `log.md`, chapter status pages and `nicos-weg/progress.md` to their templates. Ask the learner to clear the `pdfs/` folders themselves (you never delete there). Then run SETUP.
 
+### 7.13 DRILL BANK — automatic on every new topic, or "drill", "more examples", "examples for …"
+Whenever the learner meets a new topic (grammar rule, sentence pattern, verb group, Redemittel set, time/number system…), **you** are responsible for drilling it. Books and videos give a few examples; you generate many more.
+1. **One living file per topic:** `05-outputs/drills/<topic>.md` (§8.10). If it exists, extend it; never create a second file for the same topic.
+2. **Volume:** at least 10–15 own examples per topic, more for big topics; add more whenever the learner asks or makes mistakes on it. Keep `examples:` in the frontmatter up to date.
+3. **Real life:** set the examples in the learner's real-life context from `profile.md` (where they live, what they do, the situations they need German for).
+4. **Cover the whole topic:** every form (ich → sie/Sie, der/die/das/plural, singular/plural), statement + W-question + yes/no question + negation, and contrast pairs that show the difference (*nicht* vs *kein*, *haben* vs *sein* in Perfekt, Wo? vs Wohin?).
+5. **Sort for revision** (§8.10): grouped by sub-rule/pattern, easy → harder within each group, key form **bolded**, English next to every sentence. Book/video examples go in their own section with the source (page), never mixed with yours.
+6. **Known material only** (§9): current milestone grammar + known vocabulary; at most 1–2 new words per group, glossed. Correctness first: if unsure, `⚠️ check`.
+7. **Self-test section** at the end: 5–10 EN→DE prompts drawn from the examples, answers collapsed.
+8. Link it from the grammar/phrases page (`## Related`) and back. Log the file in `log.md`. Update `05-outputs/drills/_index.md`.
+
+Drill banks feed quizzes (§7.3), practice (§7.4), revision sheets (§7.9) and speaking prompts (§7.6): reuse their sentences there.
+
 ---
 
 ## 8. Templates
@@ -445,7 +461,7 @@ updated: YYYY-MM-DD
 ## Rule            (table first, then 2–4 bullets)
 ## Examples        (5–8, learner's real-life context where possible)
 ## Watch out       (traps + learner's own mistakes, linked from [[mistakes]])
-## Related         [[nominativ]] · [[kein-nicht]]
+## Related         [[nominativ]] · [[kein-nicht]] · Drill: [[05-outputs/drills/akkusativ|drill bank]]
 ```
 
 ### 8.2 Vocabulary page — `02-knowledge/vocabulary/<theme>.md`
@@ -558,6 +574,39 @@ After marking: ✅/❌ + correction under each item, total at the top.
 
 ### 8.9 Story file — `05-outputs/stories/YYYY-MM-DD-M<NN>-<title>.md`
 Title · word count · milestone → story → `## Neue Wörter` → `## Fragen` → collapsed answers.
+
+### 8.10 Drill bank — `05-outputs/drills/<topic>.md`
+```
+---
+topic: Modalverben
+milestones: [M7]
+grammar: "[[modalverben]]"
+examples: 24          # running count of own examples
+updated: YYYY-MM-DD
+---
+# Drill · Modalverben
+
+## Pattern            (1-line rule + mini table, link to the grammar page)
+
+## 1. <sub-rule, e.g. können — ability / possibility>
+| # | Deutsch | English |
+|---|---|---|
+| 1 | Ich **kann** heute nicht in die Uni **gehen**. | I can't go to uni today. |
+
+## 2. <next sub-rule>          (repeat: easy → harder; statements, questions, negation)
+
+## Contrast pairs              (only where the topic has a common confusion)
+| ✅ | ❌ / other form | Why |
+
+## From my mistakes            (examples targeting the learner's logged errors, linked to [[mistakes]])
+
+## From the book / videos      (source + page; kept separate)
+
+## Self-test (EN → DE)
+1. I have to work tomorrow.
+> [!success]- Answers
+> 1. Ich muss morgen arbeiten.
+```
 
 ---
 
