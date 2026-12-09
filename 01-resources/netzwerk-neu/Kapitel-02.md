@@ -29,8 +29,8 @@ Milestone: **M4** (full goals in CLAUDE.md §3.2)
 ## Vocabulary themes
 hobbies, weekdays, numbers 20+, professions
 
-> Verify against the chapter's "kurz und klar" summary page once its PDF is in `pdfs/`.
+> Verify against the chapter's "kurz und klar" summary page once its note exists ([[k02-kurz-und-klar]]).
 
-## PDFs used
+## Resource notes
 
 ## Notes

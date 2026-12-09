@@ -1,0 +1,40 @@
+# Text-only project: Markdown only (CLAUDE.md §5)
+# PDFs, images, slides and other binaries never go into the repo
+
+# Documents and slides
+*.pdf
+*.ppt
+*.pptx
+*.key
+*.odp
+*.doc
+*.docx
+
+# Images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.heic
+*.webp
+*.tif
+*.tiff
+*.bmp
+
+# Audio / video / archives
+*.mp3
+*.m4a
+*.wav
+*.mp4
+*.mov
+*.apkg
+*.zip
+
+# Drop zone for files that couldn't be attached in chat
+01-resources/_upload/*
+!01-resources/_upload/README.md
+
+# OS / Obsidian local state
+.DS_Store
+.obsidian/workspace*.json
+.trash/

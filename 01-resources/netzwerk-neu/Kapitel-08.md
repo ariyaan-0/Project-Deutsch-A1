@@ -26,8 +26,8 @@ Milestone: **M11** (full goals in CLAUDE.md §3.2)
 ## Vocabulary themes
 body, illness, medicine, hospital
 
-> Verify against the chapter's "kurz und klar" summary page once its PDF is in `pdfs/`.
+> Verify against the chapter's "kurz und klar" summary page once its note exists ([[k08-kurz-und-klar]]).
 
-## PDFs used
+## Resource notes
 
 ## Notes

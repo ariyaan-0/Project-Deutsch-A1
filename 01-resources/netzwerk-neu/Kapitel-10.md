@@ -27,8 +27,8 @@ Milestone: **M13** (full goals in CLAUDE.md §3.2)
 ## Vocabulary themes
 studies, professions, job search
 
-> Verify against the chapter's "kurz und klar" summary page once its PDF is in `pdfs/`.
+> Verify against the chapter's "kurz und klar" summary page once its note exists ([[k10-kurz-und-klar]]).
 
-## PDFs used
+## Resource notes
 
 ## Notes

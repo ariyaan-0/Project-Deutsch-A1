@@ -29,8 +29,8 @@ Milestone: **M15** (full goals in CLAUDE.md §3.2)
 ## Vocabulary themes
 weather, travel, hotel, directions
 
-> Verify against the chapter's "kurz und klar" summary page once its PDF is in `pdfs/`.
+> Verify against the chapter's "kurz und klar" summary page once its note exists ([[k12-kurz-und-klar]]).
 
-## PDFs used
+## Resource notes
 
 ## Notes

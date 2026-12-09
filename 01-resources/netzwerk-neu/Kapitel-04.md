@@ -27,8 +27,8 @@ Milestone: **M6** (full goals in CLAUDE.md §3.2)
 ## Vocabulary themes
 meals, food, drinks, shops
 
-> Verify against the chapter's "kurz und klar" summary page once its PDF is in `pdfs/`.
+> Verify against the chapter's "kurz und klar" summary page once its note exists ([[k04-kurz-und-klar]]).
 
-## PDFs used
+## Resource notes
 
 ## Notes

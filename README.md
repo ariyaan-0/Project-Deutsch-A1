@@ -16,7 +16,8 @@ Progress is measured in **20 milestones** and **study days**, not calendar dates
  Study (book, videos, class)
    │
    ├─► dump notes  ──► 00-inbox/  ──►  reads + corrects
-   ├─► add PDFs    ──► 01-resources/   checks against the book pages
+   ├─► upload pages/slides/screenshots in the chat
+   │               ──► 01-resources/   turned into clean .md notes
    │                                      │
    │                                      ├─► 02-knowledge/  clean grammar, vocab, phrases
    │                                      ├─► 03-me/         your mistakes, your level
@@ -105,8 +106,11 @@ Different resources? Tell Claude during setup; the milestone goals stay the same
 | Folder | Who writes | What's inside |
 |---|---|---|
 | `CLAUDE.md` | (setup only) | Rules, curriculum, workflows, templates |
-| `00-inbox/` | **You** | Your raw notes, exercises, sentences, speaking results. Any format |
-| `01-resources/*/pdfs/` | **You** | PDF pages from the books you used |
+| `.gitignore` | (setup only) | Keeps PDFs, images, slides and the `_upload/` folder out of git |
+| `00-inbox/` | **You** | Your raw notes, exercises, sentences, speaking results. Text files only (`.md` / `.txt`) |
+| `01-resources/` | Claude | Markdown notes made from uploaded pages, slides and screenshots, with no PDFs or images stored |
+| `01-resources/_index.md` | Claude | List of all resource notes |
+| `01-resources/_upload/` | **You** (rarely) | Drop zone for files you can't attach in the chat; never goes to GitHub |
 | `01-resources/netzwerk-neu/Kapitel-NN.md` | Claude | What each chapter covers + your status |
 | `01-resources/nicos-weg/progress.md` | Claude | Episode tracker (76 episodes) |
 | `02-knowledge/grammar/` | Claude | One clean page per grammar topic |
@@ -119,13 +123,15 @@ Different resources? Tell Claude during setup; the milestone goals stay the same
 | `04-tracking/log.md` | Claude | Record of everything Claude processed or changed |
 | `05-outputs/` | Claude | Quizzes, practice, stories, speaking prompts, vocab lists, revision sheets |
 
-**Golden rule:** you only write in `00-inbox/` and the `pdfs/` folders. Claude never edits those. You never need to edit anything else.
+**Golden rule:** you only write in `00-inbox/` and upload material in the chat. Claude never edits your inbox. You never need to edit anything else.
+
+**Text-only project:** the repo is Markdown only, so it stays small enough for GitHub. `.gitignore` keeps PDFs, images and slides out.
 
 ---
 
 ## 5. What to put in the inbox
 
-Anything from your study session. Messy is fine — typos, half English, lists.
+Anything from your study session, as text. Messy is fine — typos, half English, lists.
 
 - Notes from the book, videos or class
 - Exercise answers and your own sentences
@@ -136,14 +142,19 @@ Anything from your study session. Messy is fine — typos, half English, lists.
 
 **File name:** `YYYY-MM-DD-topic.md`, e.g. `2026-11-17-kapitel1.md`.
 
-**PDF names:**
+**Handwritten work (photos/scans):** don't put them in the inbox. Upload them to Claude in the chat; Claude reads them like an inbox note and records results and mistakes.
 
-| Source | Example |
+**Book pages, slides, screenshots: upload them in the chat.** Attach them (or paste a screenshot) and say which book and pages, if it isn't obvious. Claude turns them into a clean Markdown resource note and folds the content into grammar, vocab, phrases and drill banks. The originals are never stored in the project. Only if you can't attach a file, drop it in `01-resources/_upload/` and tell Claude.
+
+Resource notes Claude creates:
+
+| Source | Note |
 |---|---|
-| Netzwerk Kursbuch | `netzwerk-K03-p34-37.pdf` |
-| Netzwerk Übungsbuch | `netzwerk-UB-K03-p120-125.pdf` |
-| Class book | `kursdaf-L2-p20.pdf` |
-| Anything else | `other-<topic>.pdf` |
+| Netzwerk Kursbuch | `01-resources/netzwerk-neu/k03-p34-37.md` |
+| Netzwerk Übungsbuch | `01-resources/netzwerk-neu/ub-k03-p120-125.md` |
+| Netzwerk "kurz und klar" page | `01-resources/netzwerk-neu/k03-kurz-und-klar.md` |
+| Class book | `01-resources/kurs-daf/l02-p20-23.md` |
+| Slides, handouts, model tests | `01-resources/other/kks-a1-grammar-03-verbs.md` |
 
 ---
 
@@ -161,7 +172,8 @@ Say these to Claude in plain words. Exact wording doesn't matter.
 ### Daily
 | Say | What happens |
 |---|---|
-| **"process inbox"** | Reads all new inbox files, checks the PDFs, updates notes, logs mistakes, adds Anki cards, updates tracking. Run this every study day |
+| **"process inbox"** | Reads all new inbox files, checks the resource notes, updates notes, logs mistakes, adds Anki cards, updates tracking. Run this every study day |
+| **(upload pages / slides / screenshots)** | Claude converts them into a resource note and folds the content into grammar, vocab, phrases and drill banks |
 | **"quiz me"** | Creates a milestone quiz in `05-outputs/quizzes/`. Answer inside the file under each **Antwort:** |
 | **"mark my quiz"** | Grades your answers, writes corrections, records the score |
 | **"speaking prompt"** | Creates a ChatGPT prompt for the milestone's speaking scenario |
@@ -206,7 +218,7 @@ Just ask: "explain Akkusativ again", "what are my top mistakes?", "how many word
 
 1. Say **"status"** to see your current milestone.
 2. **Study** it (book chapter + exercises, chapter video, Nicos Weg episodes).
-3. **Dump** notes, scores and your deliverable into `00-inbox/`. Add any PDF pages you used.
+3. **Dump** notes, scores and your deliverable into `00-inbox/`. Upload any book pages or slides you used in the chat.
 4. **"process inbox"**.
 5. **"quiz me"** → answer in the file → **"mark my quiz"**.
 6. **"speaking prompt"** → ChatGPT → paste the result block into the inbox.
@@ -219,7 +231,8 @@ When the pass check is met, Claude marks the milestone done and shows you the ne
 
 ## 9. Handing the system to someone new
 
-- **Fresh copy:** copy this folder, open Claude Code in it and say **"reset for a new learner"**. Claude clears the previous learner's data (after confirming) and runs setup. Empty the `pdfs/` folders yourself — Claude never deletes there.
+- **Share on GitHub:** the project is text-only, so you can push it as a normal repo. Before your first push, check `git status` shows no PDFs or images. Your personal data (`03-me/`, `04-tracking/`, `00-inbox/`) goes along with it, so make the repo private or reset it first if you don't want that public.
+- **Fresh copy:** copy or clone this folder, open Claude Code in it and say **"reset for a new learner"**. Claude clears the previous learner's data (after confirming) and runs setup. Resource notes are kept (they describe the books, not you). Empty `01-resources/_upload/` yourself if anything is left there.
 - **Different resources or level:** tell Claude during setup. The milestone goals stay; resources and pace adapt.
 - **Changing the rules:** ask Claude to change `CLAUDE.md`, or edit it yourself.
 
@@ -233,6 +246,8 @@ When the pass check is met, Claude marks the milestone done and shows you the ne
 | A note was processed twice / not at all | Check `04-tracking/log.md`. Say "reprocess `<file name>`" |
 | Anki cards aren't added | Is Anki open? Is AnkiConnect installed? Say "check Anki connection". Fallback CSV lands in `05-outputs/vocab-lists/` |
 | Dashboard looks wrong | Say "health check" |
+| An upload wasn't converted | Upload it again in the chat and say which book and pages. If attaching fails, put it in `01-resources/_upload/` and say "convert the file in _upload" |
+| A PDF or image shows up in `git status` | It isn't covered by `.gitignore`. Don't commit it; upload it to Claude instead and delete the file |
 | You're behind | Say "replan" |
 | Claude wrote something wrong in a note | Tell it: "In `<page>`, X is wrong because …". It fixes that page and related pages |
 | Want to skip ahead or move on | Say "move on to the next milestone". Claude logs the gap and keeps practising it in quizzes |
